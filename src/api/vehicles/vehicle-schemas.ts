@@ -36,3 +36,4 @@ export type CreateVehicleFormData = z.input<typeof createVehicleSchema>;
 export const editVehicleSchema = baseVehicleSchema.partial();
 export type EditVehicleFormData = z.input<typeof editVehicleSchema>;
 
+

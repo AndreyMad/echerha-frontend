@@ -26,3 +26,4 @@ export const deleteVehicle = async (id: string): Promise<void> => {
   await httpClient.delete(`/vehicles/${id}`);
 };
 
+

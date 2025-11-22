@@ -20,3 +20,4 @@ export interface VehicleDto extends BaseDto {
   status?: VehicleStatus;
 }
 
+

@@ -11,3 +11,4 @@ export const vehicleFiltersSchema = z.object({
   status: z.nativeEnum(VehicleStatus).optional(),
 });
 
+
