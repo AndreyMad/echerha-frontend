@@ -1,0 +1,20 @@
+services: 
+  frontend:
+    container_name: frontend-master
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL:-/api}
+    env_file:
+      - .env
+    restart: always
+    ports:
+      - "3000:80"
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    external: true
+
