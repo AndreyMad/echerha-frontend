@@ -42,14 +42,9 @@ export const VehiclesFilters = () => {
           render={({ field }) => <Input {...field} label="Номер авто" placeholder="Введіть номер авто" variant="outlined" />}
         />
         <Controller
-          name="positionNumber"
+          name="semiTrailerNumber"
           control={form.control}
-          render={({ field }) => <Input {...field} label="Позиція" placeholder="Введіть позицію" variant="outlined" />}
-        />
-        <Controller
-          name="eCherhaId"
-          control={form.control}
-          render={({ field }) => <Input {...field} label="ID eCherha" placeholder="Введіть ID eCherha" variant="outlined" />}
+          render={({ field }) => <Input {...field} label="Номер напівпричепа" placeholder="Введіть номер напівпричепа" variant="outlined" />}
         />
         <Controller
           name="status"

@@ -8,7 +8,6 @@ import {
   Vehicles,
 } from "@pages";
 import { UserCreate, UserEdit } from "@pages/users";
-import { VehicleCreate, VehicleEdit } from "@pages/vehicles";
 import { privateLoader, publicLoader, roleBasedLoader } from "@utils";
 import { Forbidden403 } from "@pages/forbidden-403.tsx";
 import { USER_ACCESS } from "@utils/user-access.ts";
@@ -41,8 +40,6 @@ export const routes = createBrowserRouter([
             path: "vehicles",
             children: [
               { index: true, Component: Vehicles, loader: roleBasedLoader(USER_ACCESS.users.read) },
-              { path: "create", Component: VehicleCreate, loader: roleBasedLoader(USER_ACCESS.users.create) },
-              { path: ":id/edit", Component: VehicleEdit, loader: roleBasedLoader(USER_ACCESS.users.update) },
             ],
           },
         ],

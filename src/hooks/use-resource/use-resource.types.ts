@@ -4,7 +4,7 @@ import { UseMutationResult, UseQueryResult } from "@tanstack/react-query";
 export type UseResourceProps<T extends BaseDto, Params = undefined> = {
   resourceName: string;
   useListQuery: (params: Params) => UseQueryResult<T[], Error>;
-  useDeleteMutation: () => { mutateAsync: (id: string) => Promise<unknown> };
+  useDeleteMutation?: () => { mutateAsync: (id: string) => Promise<unknown> };
 };
 
 export type UseResourcePaginatedProps<T extends BaseDto, Params = undefined> = {

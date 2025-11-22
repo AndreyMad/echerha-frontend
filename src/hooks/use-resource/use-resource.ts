@@ -17,7 +17,8 @@ export const useResource = <T extends BaseDto, Params = undefined>({
 
   const { data: items = [], isLoading, error } = useListQuery(queryParams);
 
-  const { mutateAsync: deleteItem } = useDeleteMutation();
+  const deleteMutation = useDeleteMutation?.();
+  const deleteItem = deleteMutation?.mutateAsync;
 
   const [itemToDeleteId, setItemToDeleteId] = useState<string | null>(null);
 
@@ -31,7 +32,7 @@ export const useResource = <T extends BaseDto, Params = undefined>({
   const cancelDelete = () => setItemToDeleteId(null);
 
   const confirmDelete = async () => {
-    if (!itemToDeleteId) return;
+    if (!itemToDeleteId || !deleteItem) return;
     try {
       await deleteItem(String(itemToDeleteId));
       const capitalizedResourceName = resourceName.charAt(0).toUpperCase() + resourceName.slice(1);

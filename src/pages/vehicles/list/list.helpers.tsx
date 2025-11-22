@@ -17,7 +17,7 @@ const getStatusColor = (status: VehicleStatus) => {
   const colors: Record<VehicleStatus, "default" | "primary" | "success" | "warning" | "error"> = {
     [VehicleStatus.WAITING]: "warning",
     [VehicleStatus.ENTRANCE]: "primary",
-    [VehicleStatus.CONTROL]: "info",
+    [VehicleStatus.CONTROL]: "primary",
     [VehicleStatus.CANCELED]: "error",
     [VehicleStatus.FINISHED]: "success",
   };
@@ -76,9 +76,17 @@ export const createVehiclesColumns = (): GridColDef<VehicleDto>[] => [
     headerName: "Підтверджено",
     flex: 1,
     minWidth: 180,
-    valueFormatter: (value) => {
-      if (!value) return "";
-      return new Date(value).toLocaleString("uk-UA");
+    renderCell: (params) => {
+      if (!params.value) return "";
+      const date = new Date(params.value);
+      return date.toLocaleString("uk-UA", {
+        timeZone: "Europe/Kyiv",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
     },
   },
   {
@@ -86,9 +94,17 @@ export const createVehiclesColumns = (): GridColDef<VehicleDto>[] => [
     headerName: "Очікуваний час",
     flex: 1,
     minWidth: 180,
-    valueFormatter: (value) => {
-      if (!value) return "";
-      return new Date(value).toLocaleString("uk-UA");
+    renderCell: (params) => {
+      if (!params.value) return "";
+      const date = new Date(params.value);
+      return date.toLocaleString("uk-UA", {
+        timeZone: "Europe/Kyiv",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
     },
   },
   {
@@ -96,9 +112,17 @@ export const createVehiclesColumns = (): GridColDef<VehicleDto>[] => [
     headerName: "Скасовано",
     flex: 1,
     minWidth: 180,
-    valueFormatter: (value) => {
-      if (!value) return "";
-      return new Date(value).toLocaleString("uk-UA");
+    renderCell: (params) => {
+      if (!params.value) return "";
+      const date = new Date(params.value);
+      return date.toLocaleString("uk-UA", {
+        timeZone: "Europe/Kyiv",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
     },
   },
 ];
