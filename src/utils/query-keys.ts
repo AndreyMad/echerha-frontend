@@ -11,4 +11,6 @@ const createQueryKeys = <T extends string>(resource: T) => {
 export const QUERY_KEYS = {
   USERS: createQueryKeys("users"),
   VEHICLES: createQueryKeys("vehicles"),
+  BORDER_CROSSING_POINTS: createQueryKeys("border-crossing-points"),
+  LOGS: createQueryKeys("logs"),
 } as const;

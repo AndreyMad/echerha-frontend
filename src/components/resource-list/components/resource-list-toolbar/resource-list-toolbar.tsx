@@ -10,6 +10,7 @@ export const ResourceListToolbar = ({
   resourceName,
   resourceApi,
   toolbarActions,
+  hideCreateButton,
 }: ResourceListToolbarProps) => {
   const navigate = useNavigate();
   const { checkPermissions } = useAuthStore();
@@ -17,16 +18,19 @@ export const ResourceListToolbar = ({
 
   return (
     <GridToolbarContainer sx={{ margin: "0 0 20px 0" }}>
+      {hasAccess && !hideCreateButton && (
+        <Button
+          startIcon={<AddIcon/>}
+          variant="outlined"
+          size="small"
+          onClick={() => navigate(`/${resourceApi}/create`)}
+          sx={{ mr: 1 }}
+        >
+          Create {resourceName}
+        </Button>
+      )}
       {hasAccess && (
         <>
-          <Button
-            startIcon={<AddIcon/>}
-            variant="outlined"
-            size="small"
-            onClick={() => navigate(`/${resourceApi}/create`)}
-          >
-            Create {resourceName}
-          </Button>
           <GridToolbarExport slotProps={{ button: { variant: "outlined", size: "small" } }}/>
           <GridToolbarColumnsButton slotProps={{ button: { variant: "outlined", size: "small" } }} />
         </>

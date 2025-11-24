@@ -7,4 +7,12 @@ export const RESOURCE_KEYS = {
     name: "Автомобілі в черзі",
     api: "vehicles",
   },
+  BORDER_CROSSING_POINT: {
+    name: "пункт пропуску",
+    api: "border-crossing-points",
+  },
+  LOG: {
+    name: "log",
+    api: "logs",
+  },
 } as const;
